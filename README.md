@@ -1,4 +1,4 @@
-# WindFingerings 2.2.4
+# WindFingerings 2.2.5
 WindFingerings is an interface for viewing and storing fingerings on wind instruments. It was designed to be microtone-compatible, and offers searching for fingerings and for microtones in other temperaments (rather than as a mere deviation from 12−TET). The current version of WindFingerings contains interfaces for 40+ instruments, including flute, oboe, bassoon, clarinet, saxophone, trumpet, horn, trombone, euphonium, and tuba, as well as an instrument editor for custom instruments.
 
 **A demonstration can be seen in this video: https://youtu.be/guL1K-5TB-k**
@@ -31,7 +31,9 @@ The instruments in **bold** also contain templates of scales and arpeggios, incl
 Once again, there may be a few errors.
 
 ### Custom instruments templates
-These collections are templates for the instrument editor. They contain all of the same keys as the built-in instrument they refer to, however it is stored as a custom instrument so that it can be edited using the instrument editor. As of version 2.2, there are 12 provided templates — piccolo-template, flute-template, oboe-template, english-horn-template, bassoon-template, contrabassoon-template, clarinet-template, bass-clarinet-template, saxophone-template, valved-brass-template, french-horn-template, and recorder-template.
+These collections are templates for the instrument editor. They contain all of the same keys as the built-in instrument they refer to, however it is stored as a custom instrument so that it can be edited using the instrument editor. As of version 2.2.5, there are 11 provided templates — flute-template, oboe-template, english-horn-template, bassoon-template, contrabassoon-template, clarinet-template, bass-clarinet-template, saxophone-template, valved-brass-template, french-horn-template, and recorder-template.
+
+Note: piccolo-template has been phased out in version 2.2.5 — use flute-template instead.
 
 ## Fingering section
 To select a fingering, click on the keys in the fingering diagram on the top left corner. Middle-click on a key to "half-press" it (such as pressing the key but not covering the tone hole) and change the key's color to gray, and if "trill" is selected in the pitch section, right-click on a key to trill it (which will change the color of the key to bright green).
@@ -220,6 +222,7 @@ Partials can be toggled on or off with the "Partials" setting on the top. When p
 - 2.2.2 — fixed page resetting after search, updated custsom instrument templates (added french-horn-template)
 - 2.2.3 — bug fixes, updated Bassoon
 - 2.2.4 — fixed English Horn and Oboe
+- 2.2.5 — merged Piccolo into Flute, and fixed custom instrument 0.5-offset problem
 
 ## Issues
 - Any Oboe collections created before the 2.1 version might have their fingerings broken. This is because the Bb/C rod special key was not added until version 2.1. To fix this, open the .csv (or .wfc) file, and replace "Instrument: Oboe" with the following:
@@ -233,3 +236,7 @@ Instrument: Custom — English Horn (no Bb/C rod) — 27-16- | -140-168-47-0 —
 - Any Bassoon collections created before the 2.2 version might have their fingerings broken. This is because the ab key was not added until version 2.2. To fix this, open the .csv (or .wfc) file, and replace "Instrument: Bassoon" with the following:
 
 Instrument: Custom — Bassoon (no ab key) — 34-21- | -134-154-38-0 — C*-special-2-90-14-102-0-1.0-C* - § Bb-low-16-88-36-96-0-1.0-Bb - § B-low-16-96-36-104-0-1.0-B - § C-low-20-104-36-112-0-1.0-C - § C2-model-36-92-50-102-0-1.0-C2 - § D-low-36-102-62-112-0-1.0-D - § d-octave-18-74-28-88-0-1.0-d - § c-octave-28-74-38-88-0-1.0-c - § a-octave-38-74-48-88-0-1.0-a - § C#-second-48-76-58-90-0-1.0-C# - § W-octave-58-82-68-92-0-1.0-W - § e-high-2-22-14-42-0-1.0-e- § 1-main-14-28-42-56-1-2.0-1-− § eb-high-42-22-54-42-0-1.0-eb- § 2-main-54-28-82-56-1-2.0-2-− § Eb-model-82-22-94-42-0-1.0-Eb- § 3-main-94-28-122-56-1-2.0-3-− § Eb-second-118-10-130-30-0-1.0- Eb- § C#-low-130-10-142-30-0-1.0- C#- § W-model-142-20-152-36-0-1.0- W- § A-model-142-4-152-20-0-1.0- A- § Bb-second-144-86-154-102-0-1.0-Bb - § E-low-154-84-174-104-0-1.0-E - § F#-low-174-86-184-102-0-1.0-F# - § G#-second-184-86-194-102-0-1.0-G# - § C#-trill-144-48-156-64-0-1.0-C# - § 4-main-156-28-184-56-1-2.0-4-− § Bb*-special-186-36-198-48-0-0.833-Bb*- § 5-main-200-28-228-56-1-2.0-5-− § Bb-second-228-22-240-42-0-1.0-Bb- § 6-main-240-28-268-56-1-2.0-6-− § F-low-270-56-282-68-0-1.0- F- § F#-low-270-36-282-56-0-1.0- F#- § G#-second-282-48-294-68-0-1.0- G#-
+
+- Any Piccolo collections created before the 2.2.4 version might have their fingerings broken. This is because the Piccolo template has been merged into Flute. To fix this, open the .csv (or .wfc) file, and replace "Instrument: Piccolo" with the following:
+
+Instrument: Custom — Piccolo (version 2.2.4) — 16-7- | -132-144-43-0 — Bb-second-20-78-30-94-0-1.0-Bb - § T-main-32-78-42-94-1-1.0-T - § 1-main-20-38-48-66-1-2.0-1-− § Bb*-special-50-44-66-60-0-1.2-Bb*- § 2-main-68-38-96-66-1-2.0-2-− § 3-main-100-38-128-66-1-2.0-3-− § G#-second-128-20-140-40-0-1.0- G#- § G*-special-136-44-152-60-0-1.2-G*- § F#*-special-154-44-170-60-0-1.2-F#*- § Bb-second-170-58-178-74-0-0.833-Bb - § 4-main-176-38-204-66-1-2.0-4-− § d-trill-202-58-210-74-0-0.833-d- § 5-main-208-38-236-66-1-2.0-5-− § eb-trill-234-58-242-74-0-0.833-eb- § 6-main-240-38-268-66-1-2.0-6-− § Eb-second-268-54-280-78-0-1.0- Eb-
