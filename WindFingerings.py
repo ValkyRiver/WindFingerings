@@ -1,6 +1,6 @@
-# WindFingerings 2.2.4 by Valky River
+# WindFingerings 2.2.5 by Valky River
 
-version = "2.2.4"
+version = "2.2.5"
 
 # VERSION 2.0 NEW FEATURE: INSTRUMENT EDITOR
 
@@ -91,7 +91,7 @@ instruments = { # key system, transpose
     # some instruments are commented out
 
     # FLUTES
-    "Piccolo": ["piccolo", 12],
+    "Piccolo": ["flute", 12],
     #"Eb Flute": ["?", 3],
     "Flute": ["flute", 0],
     "Alto Flute": ["flute", -5],
@@ -190,27 +190,6 @@ instruments = { # key system, transpose
 #   descname, descoff
 
 key_systems = {
-    "piccolo": {
-        "parameters": {"keys":16, "LR_split":7, "separator":" | ", "offsetx":-4, "offsety":-1, "shiftx":3, "shifty":0.5, "Lx":6, "Ly":3, "Mx":39, "My":13, "Bx":36, "By":32, "Rx":80, "Ry":32, "Descy":36},
-        "special": [],
-        0: {"x1":8, "y1":22, "x2":10.5, "y2":26, "type":"second", "halfable":False, "label":"Bb", "labelsize":1, "descname":"Bb ", "descoff":""},
-        1: {"x1":11, "y1":22, "x2":13.5, "y2":26, "type":"main", "halfable":True, "label":"T", "labelsize":1, "descname":"T ", "descoff":""},
-        2: {"x1":8, "y1":12, "x2":15, "y2":19, "type":"main", "halfable":True, "label":"1", "labelsize":2, "descname":"1", "descoff":"−"},
-        3: {"x1":15.5, "y1":13.5, "x2":19.5, "y2":17.5, "type":"special", "halfable":False, "label":"Bb*", "labelsize":6/5, "descname":"Bb*", "descoff":""},
-        4: {"x1":20, "y1":12, "x2":27, "y2":19, "type":"main", "halfable":True, "label":"2", "labelsize":2, "descname":"2", "descoff":"−"},
-        5: {"x1":28, "y1":12, "x2":35, "y2":19, "type":"main", "halfable":True, "label":"3", "labelsize":2, "descname":"3", "descoff":"−"},
-        6: {"x1":35, "y1":7.5, "x2":38, "y2":12.5, "type":"second", "halfable":False, "label":"G#", "labelsize":1, "descname":" G#", "descoff":""},
-        7: {"x1":37, "y1":13.5, "x2":41, "y2":17.5, "type":"special", "halfable":False, "label":"G*", "labelsize":6/5, "descname":"G*", "descoff":""},
-        8: {"x1":41.5, "y1":13.5, "x2":45.5, "y2":17.5, "type":"special", "halfable":False, "label":"F#*", "labelsize":6/5, "descname":"F#*", "descoff":""},
-        9: {"x1":45.5, "y1":17, "x2":47.5, "y2":21, "type":"second", "halfable":False, "label":"Bb", "labelsize":5/6, "descname":"Bb ", "descoff":""},
-        10: {"x1":47, "y1":12, "x2":54, "y2":19, "type":"main", "halfable":True, "label":"4", "labelsize":2, "descname":"4", "descoff":"−"},
-        11: {"x1":53.5, "y1":17, "x2":55.5, "y2":21, "type":"trill", "halfable":False, "label":"d", "labelsize":5/6, "descname":"d", "descoff":""},
-        12: {"x1":55, "y1":12, "x2":62, "y2":19, "type":"main", "halfable":True, "label":"5", "labelsize":2, "descname":"5", "descoff":"−"},
-        13: {"x1":61.5, "y1":17, "x2":63.5, "y2":21, "type":"trill", "halfable":False, "label":"eb", "labelsize":5/6, "descname":"eb", "descoff":""},
-        14: {"x1":63, "y1":12, "x2":70, "y2":19, "type":"main", "halfable":True, "label":"6", "labelsize":2, "descname":"6", "descoff":"−"},
-        15: {"x1":70, "y1":16, "x2":73, "y2":22, "type":"second", "halfable":False, "label":"Eb", "labelsize":1, "descname":" Eb", "descoff":""},
-    },
-    
     "flute": {
         "parameters": {"keys":21, "LR_split":7, "separator":" | ", "offsetx":-4, "offsety":-1, "shiftx":-1, "shifty":0.5, "Lx":6, "Ly":3, "Mx":39, "My":13, "Bx":35.5, "By":32, "Rx":80, "Ry":32, "Descy":36},
         "special": [],
@@ -574,7 +553,7 @@ key_systems = {
 def exportkeysystem(key_system):
         
     name = key_system["name"]
-    params = str(key_system["parameters"]["keys"]) + "-" + str(key_system["parameters"]["LR_split"]) + "-" + key_system["parameters"]["separator"] + "-" + str(int(round(4*key_system["parameters"]["Bx"], 2))) + "-" + str(int(round(4*key_system["parameters"]["Mx"], 2))) + "-" + str(int(round(4*key_system["parameters"]["My"], 2))) + "-" + ("1" if "partial" in key_system["special"] else "0")
+    params = str(key_system["parameters"]["keys"]) + "-" + str(key_system["parameters"]["LR_split"]) + "-" + key_system["parameters"]["separator"] + "-" + str(int(round(8*key_system["parameters"]["Bx"], 2))) + "-" + str(int(round(8*key_system["parameters"]["Mx"], 2))) + "-" + str(int(round(8*key_system["parameters"]["My"], 2))) + "-" + ("1" if "partial" in key_system["special"] else "0")
     keys = ""
     for keynum in range(key_system["parameters"]["keys"]):
         key = key_system[keynum]
@@ -582,9 +561,9 @@ def exportkeysystem(key_system):
             keys += " § "
             
         if key["type"] == "partial":
-            keys += "0-partial-" + str(int(round(4*key["x"], 2))) + "-" + str(int(round(4*key["y"], 2))) + "-" + str(round(key["size"], 3))
+            keys += "0-partial-" + str(int(round(8*key["x"], 2))) + "-" + str(int(round(8*key["y"], 2))) + "-" + str(round(key["size"], 3))
         else:
-            keys += key["label"] + "-" + key["type"] + "-" + str(int(round(4*key["x1"], 2))) + "-" + str(int(round(4*key["y1"], 2))) + "-" + str(int(round(4*key["x2"], 2))) + "-" + str(int(round(4*key["y2"], 2))) + "-" + ("1" if key["halfable"] else "0") + "-" + str(round(key["labelsize"], 3)) + "-" + key["descname"] + "-" + key["descoff"]
+            keys += key["label"] + "-" + key["type"] + "-" + str(int(round(8*key["x1"], 2))) + "-" + str(int(round(8*key["y1"], 2))) + "-" + str(int(round(8*key["x2"], 2))) + "-" + str(int(round(8*key["y2"], 2))) + "-" + ("1" if key["halfable"] else "0") + "-" + str(round(key["labelsize"], 3)) + "-" + key["descname"] + "-" + key["descoff"]
 
     no_comma_key_system = ""
     for char in "Custom — " + name + " — " + params + " — " + keys:
@@ -593,7 +572,7 @@ def exportkeysystem(key_system):
     return no_comma_key_system
 
 
-def importkeysystem(no_comma_key_system_string):
+def importkeysystem(no_comma_key_system_string, scale):
     key_system_string = ""
     for char in no_comma_key_system_string:
         key_system_string += ("," if char == "`" else ("\"" if char == "$" else ("\n" if char == "!" else char)))
@@ -601,7 +580,7 @@ def importkeysystem(no_comma_key_system_string):
     params = key_system_string.split(" — ")[2].split("-")
       
     key_system = {
-        "parameters": {"keys":int(params[0]), "LR_split":int(params[1]), "separator":params[2], "offsetx":2, "offsety":2, "shiftx":0, "shifty":0, "Lx":0, "Ly":0, "Mx":int(params[4])/4, "My":int(params[5])/4, "Bx":int(params[3])/4, "By":29, "Rx":74, "Ry":29, "Descy":33},
+        "parameters": {"keys":int(params[0]), "LR_split":int(params[1]), "separator":params[2], "offsetx":2, "offsety":2, "shiftx":0, "shifty":0, "Lx":0, "Ly":0, "Mx":int(params[4])/scale, "My":int(params[5])/scale, "Bx":int(params[3])/scale, "By":29, "Rx":74, "Ry":29, "Descy":33},
         "special": ["partial"] if params[6] == "1" else [],
         "name": key_system_string.split(" — ")[1]
     }
@@ -611,9 +590,9 @@ def importkeysystem(no_comma_key_system_string):
         for k, keystring in enumerate(keys):
             key = keystring.split("-")
             if key[1] == "partial":
-                key_system[k] = {"x":int(key[2])/4, "y":int(key[3])/4, "type":"partial", "size":int(key[4]), "descname":" ", "descoff":" "}
+                key_system[k] = {"x":int(key[2])/scale, "y":int(key[3])/scale, "type":"partial", "size":int(key[4]), "descname":" ", "descoff":" "}
             else:
-                key_system[k] = {"x1":int(key[2])/4, "y1":int(key[3])/4, "x2":int(key[4])/4, "y2":int(key[5])/4, "type":key[1], "halfable":key[6]=="1", "label":key[0], "labelsize":float(key[7]), "descname":key[8], "descoff":key[9]}
+                key_system[k] = {"x1":int(key[2])/scale, "y1":int(key[3])/scale, "x2":int(key[4])/scale, "y2":int(key[5])/scale, "type":key[1], "halfable":key[6]=="1", "label":key[0], "labelsize":float(key[7]), "descname":key[8], "descoff":key[9]}
 
     return key_system
     
@@ -2402,7 +2381,7 @@ def exportfile(database=DATABASE):
         instrument_string = database[0][1]
 
     transposition = transposition = int(round(instruments[database[0][1]][1]*100, 2)) if round(instruments[database[0][1]][1]*100, 2) == int(round(instruments[database[0][1]][1]*100, 2)) else round(instruments[database[0][1]][1]*100, 2)
-    csv_string = database[0][0] + "\nInstrument: " + instrument_string + "\nTransposition: " + str(instruments[database[0][1]][1]*100) + " cents\nTonic: " + str(round(database[0][2], 6)) + " Hz\nTemperament: " + str(database[0][3]) + "-TET\nDescription: " + no_comma_databasedesc
+    csv_string = "WindFingerings " + version + "\n" + database[0][0] + "\nInstrument: " + instrument_string + "\nTransposition: " + str(instruments[database[0][1]][1]*100) + " cents\nTonic: " + str(round(database[0][2], 6)) + " Hz\nTemperament: " + str(database[0][3]) + "-TET\nDescription: " + no_comma_databasedesc
     header = "Type,Frequency (Hz),Transposed pitch,Concert pitch,TET step,Fingering,Fingering ID,Description"
     csv = ""
     for fingering in database[1:]: # entry is a tuple — (pitches, fingering, fingtype)
@@ -2502,6 +2481,10 @@ def exportfile(database=DATABASE):
 # IMPORT FILE
 def importfile(file):
 
+    temp_version = ""
+    if file[0].split(",")[0].split(" ")[0] == "WindFingerings":
+        temp_version = file.pop(0).split(",")[0].split(" ")[1]
+
     comma_databasedesc = ""
     for char in file[5].split(",")[0][13:]:
         comma_databasedesc += ("," if char == "`" else ("\"" if char == "$" else ("\n" if char == "!" else char)))
@@ -2535,7 +2518,7 @@ def importfile(file):
         fingtype = "multi" + str(len(pitches)) if f[0] == "multi" else f[0]
         database.append((pitches, fingering, fingtype))
 
-    return database, float(file[2].split(",")[0][15:-6]), (importkeysystem(file[1].split(",")[0][12:]) if "Custom" in file[1].split(",")[0][12:] else "")
+    return database, float(file[2].split(",")[0][15:-6]), (importkeysystem(file[1].split(",")[0][12:], 4 if temp_version == "" else 8) if "Custom" in file[1].split(",")[0][12:] else "")
                            
 # COPY CO CLIPBOARD
 def copytoclipboard(pi=PITCHES, fi=FINGERING, ft=FINGTYPE):
